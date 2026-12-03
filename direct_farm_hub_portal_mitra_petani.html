@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direct-Farm Hub | Portal Mitra Petani</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F5F7FA;
+            color: #1E293B;
+        }
+        /* Custom scrollbar for sleek SaaS look */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        .tab-panel {
+            animation: fadeIn 0.22s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+    <!-- Mobile Top Bar -->
+    <div class="lg:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-30">
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-emerald-700 flex items-center justify-center text-white shadow-sm">
+                <i data-lucide="sprout" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <span class="font-bold text-slate-900 tracking-tight text-base block leading-none">Direct-Farm Hub</span>
+                <span class="text-[11px] font-medium text-emerald-700">Portal Mitra Petani</span>
+            </div>
+        </div>
+        <button id="mobileMenuBtn" class="p-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50" aria-label="Buka Menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+    </div>
+
+    <!-- Left Sidebar (250px fixed on desktop) -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-[250px] bg-white border-r border-slate-200/90 flex flex-col justify-between transition-transform duration-200 ease-in-out -translate-x-full lg:translate-x-0 lg:static lg:shrink-0">
+        <div>
+            <!-- Brand Header -->
+            <div class="px-5 py-6 flex items-center justify-between border-b border-slate-100">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-700 flex items-center justify-center text-white shadow-sm shadow-emerald-700/20">
+                        <i data-lucide="sprout" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-slate-900 text-[16px] tracking-tight leading-tight">Direct-Farm Hub</h1>
+                        <p class="text-[11px] font-medium text-slate-500">Agregator B2B Hortikultura</p>
+                    </div>
+                </div>
+                <button id="closeSidebarBtn" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="px-3.5 py-5 space-y-1.5" aria-label="Navigasi Utama">
+                <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Menu Mitra Petani</p>
+
+                <button data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-emerald-700 text-white shadow-sm shadow-emerald-700/20">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+                    <span>Dashboard</span>
+                </button>
+
+                <button data-tab="penghasilan" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                    <i data-lucide="wallet" class="w-4 h-4 shrink-0"></i>
+                    <span>Penghasilan</span>
+                    <span class="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Kas</span>
+                </button>
+
+                <button data-tab="riwayat" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                    <i data-lucide="history" class="w-4 h-4 shrink-0"></i>
+                    <span>Riwayat</span>
+                </button>
+
+                <button data-tab="pemesanan" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all">
+                    <i data-lucide="truck" class="w-4 h-4 shrink-0"></i>
+                    <span>Pemesanan</span>
+                    <span class="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">4 PO</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Bottom Sidebar Status Card & Logout -->
+        <div class="p-4 space-y-3 border-t border-slate-100">
+            <!-- Hub Status Card (Inspired by reference bottom card) -->
+            <div class="rounded-2xl bg-gradient-to-br from-emerald-700 to-emerald-800 p-4 text-white shadow-md shadow-emerald-900/10 relative overflow-hidden">
+                <div class="absolute -right-4 -top-4 w-20 h-20 rounded-full bg-white/10"></div>
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></span>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-100">STATUS HUB</span>
+                </div>
+                <div class="inline-block bg-white text-emerald-800 text-[11px] font-extrabold px-2.5 py-1 rounded-lg tracking-wide mb-2">
+                    TERHUBUNG
+                </div>
+                <p class="text-xs font-medium text-emerald-50 leading-relaxed">
+                    Dynamic Pricing B2B Aktif &bull; Pos Desa Kepau Jaya
+                </p>
+            </div>
+
+            <!-- Keluar Button -->
+            <button id="logoutBtn" class="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 transition-all">
+                <i data-lucide="log-out" class="w-4 h-4"></i>
+                <span>Keluar</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Backdrop for mobile drawer -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/30 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+        <!-- Top SaaS Header -->
+        <header class="bg-white border-b border-slate-200/80 px-5 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-20">
+            <div>
+                <h2 id="pageTitle" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Dashboard | Direct-Farm Hub Mitra Petani</h2>
+                <p id="pageSubtitle" class="text-xs text-slate-500 mt-0.5">Kelompok Tani Makmur Jaya &bull; Pemantauan Panen, Cuaca & Harga B2B Real-Time</p>
+            </div>
+
+            <div class="flex items-center gap-3 sm:gap-4">
+                <!-- Live HPP Floor Price Pill -->
+                <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-xs">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-700"></i>
+                    <span class="text-slate-600">Floor Price HPP Cabai:</span>
+                    <span class="font-bold text-emerald-800">Rp28.000/kg</span>
+                </div>
+
+                <!-- Notification Bell -->
+                <button id="notifBellBtn" class="relative p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/70 text-amber-600 hover:bg-amber-100/70 transition-colors" aria-label="Notifikasi">
+                    <i data-lucide="bell" class="w-4 h-4"></i>
+                    <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white"></span>
+                </button>
+
+                <!-- Farmer Profile -->
+                <div class="flex items-center gap-2.5 pl-2 border-l border-slate-200">
+                    <div class="w-9 h-9 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center text-emerald-800 font-bold text-xs">
+                        HS
+                    </div>
+                    <div class="hidden sm:block text-left">
+                        <p class="text-xs font-bold text-slate-900 leading-tight">Pak Hendra Saputra</p>
+                        <p class="text-[11px] font-medium text-slate-500">Mitra Petani &bull; ID #DFH-014</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-5 lg:p-8 max-w-[1440px] w-full mx-auto space-y-6">
+
+            <!-- ========================================================= -->
+            <!-- VIEW 1: DASHBOARD (DEFAULT)                               -->
+            <!-- ========================================================= -->
+            <section id="tab-dashboard" class="tab-panel space-y-6">
+                
+                <!-- Top Row: 2 Side-by-Side Featured Alert Cards (Modeled after reference) -->
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                    
+                    <!-- Left Card: Soft Red / Coral Harvest Countdown Alert -->
+                    <div class="xl:col-span-7 rounded-2xl bg-[#FFF1F2] border-2 border-[#FDA4AF] p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-rose-500 text-white flex items-center justify-center shadow-sm shadow-rose-500/30">
+                                        <i data-lucide="alarm-clock" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-rose-600 block">Peringatan Jadwal Panen</span>
+                                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">SIAP PANEN DALAM 5 HARI (H-5)</h3>
+                                    </div>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-rose-600 text-white text-[11px] font-bold tracking-wide">
+                                    PRIORITAS SORTASI
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white/80 rounded-xl p-3.5 border border-rose-200/80 mb-4">
+                                <div>
+                                    <span class="text-[11px] font-medium text-slate-500 block">Komoditas & Lahan</span>
+                                    <span class="text-xs sm:text-sm font-bold text-slate-900">Tomat Segar (Blok B - 0,4 Ha)</span>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-medium text-slate-500 block">Estimasi Volume Panen</span>
+                                    <span class="text-xs sm:text-sm font-extrabold text-rose-700">420 kg <span class="font-normal text-slate-500">(Prediksi)</span></span>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-medium text-slate-500 block">Target Kanal B2B</span>
+                                    <span class="text-xs sm:text-sm font-bold text-emerald-700">Kontrak Horeka (Grade A - Rp14.500/kg)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Countdown Pills for Other Commodities -->
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                            <span class="text-xs font-semibold text-slate-600 mr-1">Komoditas Lainnya:</span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white border border-rose-200 text-xs font-bold text-slate-800">
+                                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                                Cabai Merah Keriting: <span class="text-amber-700">H-12</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white border border-rose-200 text-xs font-bold text-slate-800">
+                                <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                                Bawang Merah Bima: <span class="text-emerald-700">H-24</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Right Card: Sky-Blue Gradient Weather Alert Card -->
+                    <div class="xl:col-span-5 rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                        <!-- Sky-blue weather badge box -->
+                        <div class="w-full sm:w-32 shrink-0 rounded-2xl bg-gradient-to-b from-sky-400 to-sky-600 p-4 text-white flex sm:flex-col items-center justify-between sm:justify-center text-center shadow-sm shadow-sky-500/20">
+                            <div class="flex items-center sm:flex-col gap-2">
+                                <i data-lucide="cloud-rain-wind" class="w-10 h-10 text-white"></i>
+                                <span class="text-2xl font-extrabold tracking-tight">23°C</span>
+                            </div>
+                            <span class="text-xs font-bold bg-white/20 px-2.5 py-0.5 rounded-full mt-0 sm:mt-2">Hujan Lebat</span>
+                        </div>
+
+                        <!-- Weather Actionable Advisory -->
+                        <div class="space-y-2">
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-bold">
+                                <i data-lucide="radar" class="w-3.5 h-3.5"></i>
+                                BMKG & Sensor Agroklimat Hub
+                            </div>
+                            <h3 class="text-base font-bold text-slate-900 leading-snug">
+                                Sistem Mendeteksi Curah Hujan Tinggi (3 Hari ke Depan)
+                            </h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Waspada cuaca buruk: periksa drainase guludan cabai &amp; jadwalkan panen pagi hari untuk menjaga mutu <span class="font-semibold text-emerald-700">Grade A</span>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Section: Kalender Tanam & Prediksi Hari Siap Panen -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900">Kalender Tanam &amp; Prediksi Hari Siap Panen</h3>
+                            <p class="text-xs text-slate-500">Estimasi siklus budidaya per komoditas untuk penjadwalan kontrak B2B &amp; penjemputan logistik Hub</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3 text-xs">
+                            <span class="inline-flex items-center gap-1.5 font-medium text-slate-600">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> Tanam / Bibit
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 font-medium text-slate-600">
+                                <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> Pemupukan
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 font-medium text-slate-600">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Estimasi Panen
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <!-- Interactive Monthly Calendar Grid -->
+                        <div class="lg:col-span-7 border border-slate-200 rounded-xl p-4 bg-slate-50/50">
+                            <div class="flex items-center justify-between mb-3">
+                                <button id="prevMonthBtn" class="p-1.5 rounded-lg hover:bg-white border border-transparent hover:border-slate-200 text-slate-600" aria-label="Bulan Sebelumnya">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                </button>
+                                <span id="calendarMonthLabel" class="text-sm font-bold text-slate-900">Desember 2026</span>
+                                <button id="nextMonthBtn" class="p-1.5 rounded-lg hover:bg-white border border-transparent hover:border-slate-200 text-slate-600" aria-label="Bulan Berikutnya">
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-400 pb-2">
+                                <div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div><div>Min</div>
+                            </div>
+                            <div id="calendarGrid" class="grid grid-cols-7 gap-1.5 text-xs">
+                                <!-- Rendered via JS -->
+                            </div>
+                            <div id="calendarSelectedDetail" class="mt-3 pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-600">
+                                <span><strong class="text-slate-900">8 Des 2026 (H-5):</strong> Jendela Panen Tomat Apel Blok B (Est. 420 kg)</span>
+                                <span class="text-[11px] font-semibold text-emerald-700">Klik tanggal untuk detail</span>
+                            </div>
+                        </div>
+
+                        <!-- Visual Commodity Countdown List -->
+                        <div class="lg:col-span-5 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Hitung Mundur Komoditas</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">
+                                    Prediksi Estimasi
+                                </span>
+                            </div>
+
+                            <!-- Item 1: Tomat Apel -->
+                            <div class="p-4 rounded-xl border border-rose-200 bg-rose-50/40 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="text-sm font-bold text-slate-900">Tomat Apel (Blok B)</h4>
+                                        <p class="text-xs text-slate-500">Est. Panen: <strong class="text-slate-800">420 kg</strong> &bull; Target: 8 Des 2026</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-extrabold">5 hari lagi</span>
+                                </div>
+                                <div class="w-full bg-rose-100 rounded-full h-2 overflow-hidden">
+                                    <div class="bg-rose-500 h-2 rounded-full" style="width: 92%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Item 2: Cabai Merah Keriting -->
+                            <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/40 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="text-sm font-bold text-slate-900">Cabai Merah Keriting (Blok A)</h4>
+                                        <p class="text-xs text-slate-500">Est. Panen: <strong class="text-slate-800">550 kg</strong> &bull; Target: 15 Des 2026</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-lg bg-amber-600 text-white text-xs font-extrabold">12 hari lagi</span>
+                                </div>
+                                <div class="w-full bg-amber-100 rounded-full h-2 overflow-hidden">
+                                    <div class="bg-amber-500 h-2 rounded-full" style="width: 80%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Item 3: Bawang Merah -->
+                            <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="text-sm font-bold text-slate-900">Bawang Merah Bima (Blok C)</h4>
+                                        <p class="text-xs text-slate-500">Est. Panen: <strong class="text-slate-800">300 kg</strong> &bull; Target: 27 Des 2026</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-xs font-extrabold">24 hari lagi</span>
+                                </div>
+                                <div class="w-full bg-emerald-100 rounded-full h-2 overflow-hidden">
+                                    <div class="bg-emerald-600 h-2 rounded-full" style="width: 62%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: 2 Side-by-Side Cards (Price Trend Chart + Live Alerts) -->
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                    
+                    <!-- Left Card: SVG Line Chart Dynamic Pricing B2B vs Tengkulak -->
+                    <div class="xl:col-span-7 bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
+                        <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900">Perbandingan Harga Jual (Rp/kg): Dynamic Pricing B2B vs Tengkulak</h3>
+                                <p class="text-xs text-slate-500">Komoditas Cabai Merah (7 Hari Terakhir) &bull; Terkunci di atas HPP Floor Price</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+                                +60% Margin B2B
+                            </span>
+                        </div>
+
+                        <!-- Legend -->
+                        <div class="flex flex-wrap gap-4 text-[11px] font-semibold mb-3">
+                            <span class="inline-flex items-center gap-1.5 text-emerald-800">
+                                <span class="w-3 h-1 rounded bg-emerald-600"></span> Hub B2B Grade A (~Rp40.000)
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-sky-700">
+                                <span class="w-3 h-1 rounded bg-sky-500"></span> Hub B2B Grade B (~Rp32.000)
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-amber-700">
+                                <span class="w-3 h-0.5 border-t-2 border-dashed border-amber-500"></span> Floor Price HPP (Rp28.000)
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-rose-700">
+                                <span class="w-3 h-1 rounded bg-rose-500"></span> Tengkulak Konvensional (Rp25.000)
+                            </span>
+                        </div>
+
+                        <!-- Responsive SVG Line Chart -->
+                        <div class="w-full overflow-x-auto">
+                            <svg viewBox="0 0 640 245" class="w-full h-auto min-w-[460px]" role="img" aria-label="Grafik Perbandingan Harga Dynamic Pricing B2B vs Tengkulak">
+                                <!-- Horizontal Gridlines & Y-Axis Labels -->
+                                <g stroke="#E2E8F0" stroke-width="1">
+                                    <line x1="65" y1="25" x2="615" y2="25" />
+                                    <line x1="65" y1="65" x2="615" y2="65" />
+                                    <line x1="65" y1="105" x2="615" y2="105" />
+                                    <line x1="65" y1="145" x2="615" y2="145" />
+                                    <line x1="65" y1="185" x2="615" y2="185" />
+                                </g>
+                                <g fill="#64748B" font-size="11" font-weight="500" text-anchor="end">
+                                    <text x="56" y="29">Rp45.000</text>
+                                    <text x="56" y="69">Rp40.000</text>
+                                    <text x="56" y="109">Rp35.000</text>
+                                    <text x="56" y="149">Rp30.000</text>
+                                    <text x="56" y="189">Rp25.000</text>
+                                </g>
+
+                                <!-- X-Axis Dates -->
+                                <g fill="#64748B" font-size="11" font-weight="600" text-anchor="middle">
+                                    <text x="85" y="212">27 Nov</text>
+                                    <text x="170" y="212">28 Nov</text>
+                                    <text x="255" y="212">29 Nov</text>
+                                    <text x="340" y="212">30 Nov</text>
+                                    <text x="425" y="212">1 Des</text>
+                                    <text x="510" y="212">2 Des</text>
+                                    <text x="595" y="212">3 Des</text>
+                                </g>
+
+                                <!-- HPP Floor Price Line (Rp28.000 -> y=161) -->
+                                <line x1="65" y1="161" x2="615" y2="161" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 4" />
+                                <rect x="468" y="148" width="142" height="18" rx="4" fill="#FEF3C7" />
+                                <text x="539" y="160" fill="#B45309" font-size="10" font-weight="700" text-anchor="middle">Batas Bawah HPP: Rp28.000</text>
+
+                                <!-- Traditional Middleman Line (~Rp25.000 -> y=185..192) -->
+                                <polyline fill="none" stroke="#F43F5E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                    points="85,185 170,185 255,189 340,185 425,193 510,189 595,185" />
+                                <g fill="#F43F5E">
+                                    <circle cx="85" cy="185" r="3.5" /><circle cx="170" cy="185" r="3.5" /><circle cx="255" cy="189" r="3.5" />
+                                    <circle cx="340" cy="185" r="3.5" /><circle cx="425" cy="193" r="3.5" /><circle cx="510" cy="189" r="3.5" /><circle cx="595" cy="185" r="3.5" />
+                                </g>
+
+                                <!-- Direct-Farm Hub Grade B Dynamic Line (~Rp32.000 -> y=121..133) -->
+                                <polyline fill="none" stroke="#0EA5E9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                    points="85,129 170,125 255,133 340,121 425,129 510,125 595,125" />
+                                <g fill="#0EA5E9">
+                                    <circle cx="85" cy="129" r="3.5" /><circle cx="170" cy="125" r="3.5" /><circle cx="255" cy="133" r="3.5" />
+                                    <circle cx="340" cy="121" r="3.5" /><circle cx="425" cy="129" r="3.5" /><circle cx="510" cy="125" r="3.5" /><circle cx="595" cy="125" r="3.5" />
+                                </g>
+
+                                <!-- Direct-Farm Hub Grade A Dynamic Line (~Rp40.000..42.500 -> y=45..65) -->
+                                <polyline fill="none" stroke="#15803D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                                    points="85,65 170,57 255,61 340,49 425,53 510,45 595,53" />
+                                <g fill="#15803D">
+                                    <circle cx="85" cy="65" r="4" /><circle cx="170" cy="57" r="4" /><circle cx="255" cy="61" r="4" />
+                                    <circle cx="340" cy="49" r="4" /><circle cx="425" cy="53" r="4" /><circle cx="510" cy="45" r="4" /><circle cx="595" cy="53" r="4" />
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Right Card: Notifikasi Panen & Cuaca Terkini -->
+                    <div class="xl:col-span-5 bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-base font-bold text-slate-900">Notifikasi Panen &amp; Cuaca Terkini</h3>
+                                <span class="text-xs font-semibold text-emerald-700">3 Aktif</span>
+                            </div>
+
+                            <div class="space-y-3">
+                                <!-- Alert 1 -->
+                                <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 flex items-start gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center justify-between gap-2 mb-0.5">
+                                            <span class="text-xs font-bold text-slate-900">Jadwal Panen Cabai Merah H-12</span>
+                                            <span class="px-2 py-0.5 rounded-md bg-amber-200/80 text-amber-900 text-[10px] font-bold shrink-0">PERSIAPAN</span>
+                                        </div>
+                                        <p class="text-xs text-slate-600 leading-relaxed">Armada pikap Hub dijadwalkan menjemput 550 kg pada 15 Des pukul 06.30 WIB.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Alert 2 -->
+                                <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200/80 flex items-start gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i data-lucide="cloud-lightning" class="w-4 h-4"></i>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center justify-between gap-2 mb-0.5">
+                                            <span class="text-xs font-bold text-slate-900">Peringatan Cuaca Buruk Siak Hulu</span>
+                                            <span class="px-2 py-0.5 rounded-md bg-sky-200/80 text-sky-900 text-[10px] font-bold shrink-0">CUACA</span>
+                                        </div>
+                                        <p class="text-xs text-slate-600 leading-relaxed">Curah hujan &gt;65 mm diprediksi 3 hari ke depan. Hindari pemupukan daun sore hari.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Alert 3 -->
+                                <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 flex items-start gap-3">
+                                    <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i data-lucide="trending-up" class="w-4 h-4"></i>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center justify-between gap-2 mb-0.5">
+                                            <span class="text-xs font-bold text-slate-900">Kenaikan Permintaan B2B Horeka +8%</span>
+                                            <span class="px-2 py-0.5 rounded-md bg-emerald-200/80 text-emerald-900 text-[10px] font-bold shrink-0">PELUANG</span>
+                                        </div>
+                                        <p class="text-xs text-slate-600 leading-relaxed">Algoritma Dynamic Pricing menaikkan acuan Cabai Grade A menjadi Rp41.500/kg.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="switchTab('pemesanan')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2">
+                            <span>Lihat Antrean PO Mitra B2B</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- VIEW 2: PENGHASILAN (BUKU KAS TERBUKA / OPEN-BOOK LEDGER)  -->
+            <!-- ========================================================= -->
+            <section id="tab-penghasilan" class="tab-panel hidden space-y-6">
+                
+                <!-- 3 KPI Summary Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- KPI 1 -->
+                    <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-semibold text-slate-500">Total Uang Tunai Diterima (Bulan Ini)</span>
+                            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                                <i data-lucide="banknote" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <p class="text-2xl font-extrabold text-slate-900 tracking-tight">Rp 18.700.000</p>
+                        <div class="mt-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            <span>+Rp4,95 jt vs tengkulak</span>
+                        </div>
+                    </div>
+
+                    <!-- KPI 2 -->
+                    <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-semibold text-slate-500">Saldo Celengan Darurat &amp; Modal (5%)</span>
+                            <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center">
+                                <i data-lucide="piggy-bank" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <p class="text-2xl font-extrabold text-slate-900 tracking-tight">Rp 3.300.000</p>
+                        <div class="mt-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 text-xs font-bold">
+                            <i data-lucide="lock" class="w-3 h-3"></i>
+                            <span>Milik Petani 100% &bull; Bebas Bunga</span>
+                        </div>
+                    </div>
+
+                    <!-- KPI 3 -->
+                    <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-semibold text-slate-500">Farmer's Share B2B</span>
+                            <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+                                <i data-lucide="pie-chart" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <p class="text-2xl font-extrabold text-emerald-700 tracking-tight">90%</p>
+                        <p class="mt-2 text-xs text-slate-500">85% Tunai H+0 + 5% Celengan (vs 52,08% tengkulak)</p>
+                    </div>
+                </div>
+
+                <!-- Open-Book Accounting Info Banner -->
+                <div class="rounded-2xl bg-emerald-50/80 border border-emerald-200 p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="file-check-2" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xs sm:text-sm font-bold text-slate-900">Sistem Akuntansi Terbuka (Open-Book Accounting) &amp; Auto-Split Escrow</h4>
+                            <p class="text-xs text-slate-600">Setiap transaksi PO B2B tercatat otomatis sebagai bukti riwayat kredit mikro (SAK EMKM) tanpa agunan sertifikat tanah.</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold text-emerald-800 bg-white px-3 py-1.5 rounded-xl border border-emerald-200">
+                        Skor Kredit Mikro: A (Layak Pembiayaan)
+                    </span>
+                </div>
+
+                <!-- Table: Buku Kas Setoran Panen ke Direct-Farm Hub -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+                    <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Buku Kas Setoran Panen ke Direct-Farm Hub</h3>
+                            <p class="text-xs text-slate-500">Rincian transparan harga jual B2B, biaya logistik Hub (10%), celengan darurat (5%), dan uang tunai bersih (85%)</p>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500">Periode: November – Desember 2026</span>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[920px]">
+                            <thead>
+                                <tr class="bg-slate-50/90 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                    <th class="py-3.5 px-4">Tanggal</th>
+                                    <th class="py-3.5 px-4">Komoditas &amp; Mutu</th>
+                                    <th class="py-3.5 px-4 text-right">Volume (kg)</th>
+                                    <th class="py-3.5 px-4 text-right">Harga Jual B2B</th>
+                                    <th class="py-3.5 px-4 text-right">Logistik Hub (10%)</th>
+                                    <th class="py-3.5 px-4 text-right">Celengan (5%)</th>
+                                    <th class="py-3.5 px-4 text-right">Uang Tunai Bersih (85%)</th>
+                                    <th class="py-3.5 px-4 text-center">Bukti Transaksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ledgerTableBody" class="divide-y divide-slate-100 text-xs">
+                                <!-- Rendered via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- VIEW 3: RIWAYAT (PENGHASILAN, PUPUK, & PEMBELIAN)         -->
+            <!-- ========================================================= -->
+            <section id="tab-riwayat" class="tab-panel hidden space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900">Riwayat Penghasilan, Pupuk, &amp; Pembelian Saprotan</h3>
+                            <p class="text-xs text-slate-500">Catatan kronologis arus kas panen, tebus pupuk/benih via koperasi mitra (0% bunga ijon), dan mutasi dana darurat</p>
+                        </div>
+
+                        <!-- Interactive Filter Buttons -->
+                        <div class="flex flex-wrap gap-2" id="historyFilterGroup">
+                            <button data-filter="Semua" class="hist-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white shadow-xs transition-all">
+                                Semua
+                            </button>
+                            <button data-filter="Penghasilan Panen" class="hist-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all">
+                                Penghasilan Panen
+                            </button>
+                            <button data-filter="Pupuk & Saprotan" class="hist-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all">
+                                Pupuk &amp; Saprotan
+                            </button>
+                            <button data-filter="Dana Darurat" class="hist-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all">
+                                Dana Darurat
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Chronological History Table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[780px]">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                    <th class="py-3.5 px-4">Tanggal</th>
+                                    <th class="py-3.5 px-4">Kategori</th>
+                                    <th class="py-3.5 px-4">Keterangan Transaksi</th>
+                                    <th class="py-3.5 px-4">Metode / Kanal</th>
+                                    <th class="py-3.5 px-4 text-right">Nominal (Rp)</th>
+                                    <th class="py-3.5 px-4 text-center">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody" class="divide-y divide-slate-100 text-xs">
+                                <!-- Rendered via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- VIEW 4: PEMESANAN (TRACKING ORDER KONSUMEN B2B)           -->
+            <!-- ========================================================= -->
+            <section id="tab-pemesanan" class="tab-panel hidden space-y-6">
+                
+                <!-- Top Filter Tabs -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900">Tracking Pemesanan Pembeli B2B (Kontrak &amp; Non-Kontrak)</h3>
+                        <p class="text-xs text-slate-500">Transparansi pembeli hilir: petani melihat langsung siapa pembeli komoditasnya dan status proses distribusi</p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2" id="orderFilterGroup">
+                        <button data-order-filter="Semua Pesanan" class="order-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white shadow-xs transition-all">
+                            Semua Pesanan (4)
+                        </button>
+                        <button data-order-filter="Kontrak Rutin" class="order-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all">
+                            Kontrak Rutin (2)
+                        </button>
+                        <button data-order-filter="Non-Kontrak" class="order-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all">
+                            Non-Kontrak / Dynamic Pricing (2)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Order Tracking Cards Grid -->
+                <div id="ordersContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Rendered via JS -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL: STRUK TERBUKA (OPEN-BOOK RECEIPT)                  -->
+    <!-- ========================================================= -->
+    <div id="receiptModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-2xl space-y-4 animate-[fadeIn_0.18s_ease-out]">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center">
+                        <i data-lucide="receipt" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-extrabold text-slate-900">Struk Terbuka (Open-Book Receipt)</h4>
+                        <p id="modalReceiptId" class="text-[11px] text-slate-500">ID Transaksi: #DFH-2026-1128</p>
+                    </div>
+                </div>
+                <button id="closeModalBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- 4-Line Open-Book Receipt Box -->
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-3 text-xs font-mono">
+                <div class="pb-2.5 border-b border-dashed border-slate-300">
+                    <p class="text-slate-500 text-[11px]">SETORAN &amp; HARGA JUAL B2B TERBUKA:</p>
+                    <p id="modalLine1" class="font-bold text-slate-900 text-sm mt-0.5">Setoran: 550 kg Cabai Grade A | Pembeli B2B: Rp40.000/kg</p>
+                    <p id="modalGrossTotal" class="text-slate-600 mt-0.5">Nilai Bruto PO B2B: Rp22.000.000</p>
+                </div>
+
+                <div class="flex items-center justify-between text-slate-700">
+                    <span>Biaya Angkut &amp; Kelola Hub (10%):</span>
+                    <span id="modalLine2" class="font-bold text-rose-600">-Rp2.200.000</span>
+                </div>
+
+                <div class="flex items-center justify-between text-slate-700">
+                    <span>Masuk Celengan Darurat Bapak (5%):</span>
+                    <span id="modalLine3" class="font-bold text-sky-700">+Rp1.100.000</span>
+                </div>
+
+                <div class="pt-2.5 border-t border-dashed border-slate-300 flex items-center justify-between">
+                    <span class="font-bold text-slate-900">UANG TUNAI DITERIMA HARI INI:</span>
+                    <span id="modalLine4" class="text-base font-extrabold text-emerald-700">Rp18.700.000</span>
+                </div>
+            </div>
+
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-[11px] text-emerald-900 leading-relaxed">
+                <strong>Catatan Transparansi:</strong> Saldo celengan darurat tercatat atas nama <strong>Pak Hendra Saputra</strong> (Total Saldo: <strong>Rp3.300.000</strong>) dan dapat dicairkan sewaktu-waktu untuk modal tanam atau kebutuhan mendesak tanpa bunga.
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-1">
+                <button id="copyReceiptBtn" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-1.5">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span id="copyBtnText">Salin Format WhatsApp</span>
+                </button>
+                <button id="doneModalBtn" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification Box (Replaces alert) -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-xs font-medium">
+        <i data-lucide="info" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="toastMessage">Pesan sistem</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // DATA MOCKUP (REALISTIC & ANONYMOUS)
+        // ==========================================
+        const ledgerData = [
+            {
+                id: "DFH-2026-1128",
+                tanggal: "28 Nov 2026",
+                komoditas: "Cabai Merah Keriting",
+                grade: "Grade A (Kontrak PO)",
+                gradeBadge: "bg-emerald-50 text-emerald-700 border-emerald-200",
+                volume: 550,
+                hargaB2B: 40000,
+                bruto: 22000000,
+                logistik: 2200000,
+                celengan: 1100000,
+                tunaiBersih: 18700000,
+                pembeli: "Hotel Pangeran Pekanbaru & RM Padang Sederhana"
+            },
+            {
+                id: "DFH-2026-1121",
+                tanggal: "21 Nov 2026",
+                komoditas: "Cabai Merah Keriting",
+                grade: "Grade B (Dynamic Pricing)",
+                gradeBadge: "bg-sky-50 text-sky-700 border-sky-200",
+                volume: 300,
+                hargaB2B: 32000,
+                bruto: 9600000,
+                logistik: 960000,
+                celengan: 480000,
+                tunaiBersih: 8160000,
+                pembeli: "Pabrik Sambal Nusantara (Kanal Olahan)"
+            },
+            {
+                id: "DFH-2026-1114",
+                tanggal: "14 Nov 2026",
+                komoditas: "Tomat Apel Segar",
+                grade: "Grade A (Kontrak PO)",
+                gradeBadge: "bg-emerald-50 text-emerald-700 border-emerald-200",
+                volume: 400,
+                hargaB2B: 14500,
+                bruto: 5800000,
+                logistik: 580000,
+                celengan: 290000,
+                tunaiBersih: 4930000,
+                pembeli: "Ritel Modern Segar"
+            },
+            {
+                id: "DFH-2026-1106",
+                tanggal: "06 Nov 2026",
+                komoditas: "Cabai Merah Keriting",
+                grade: "Grade A (Dynamic Spot)",
+                gradeBadge: "bg-emerald-50 text-emerald-700 border-emerald-200",
+                volume: 350,
+                hargaB2B: 41000,
+                bruto: 14350000,
+                logistik: 1435000,
+                celengan: 717500,
+                tunaiBersih: 12197500,
+                pembeli: "Katering Boga Utama B2B"
+            }
+        ];
+
+        const historyData = [
+            {
+                tanggal: "28 Nov 2026",
+                kategori: "Penghasilan Panen",
+                keterangan: "Pencairan Tunai Setoran 550 kg Cabai Merah Grade A (#DFH-2026-1128)",
+                kanal: "Transfer Tunai H+0 Hub",
+                nominal: "+Rp 18.700.000",
+                isPositive: true,
+                status: "Selesai"
+            },
+            {
+                tanggal: "28 Nov 2026",
+                kategori: "Dana Darurat",
+                keterangan: "Alokasi Otomatis 5% Celengan Darurat & Modal (Setoran 550 kg Cabai)",
+                kanal: "Auto-Split Escrow Koperasi",
+                nominal: "+Rp 1.100.000",
+                isPositive: true,
+                status: "Tersimpan"
+            },
+            {
+                tanggal: "24 Nov 2026",
+                kategori: "Pupuk & Saprotan",
+                keterangan: "Pembelian Pupuk NPK Mutiara 50 kg (2 Karung) - Harga Subsidi Mitra",
+                kanal: "Koperasi Tani Makmur (0% Bunga)",
+                nominal: "-Rp 780.000",
+                isPositive: false,
+                status: "Lunas"
+            },
+            {
+                tanggal: "21 Nov 2026",
+                kategori: "Penghasilan Panen",
+                keterangan: "Pencairan Tunai Setoran 300 kg Cabai Grade B Dynamic Pricing (#DFH-2026-1121)",
+                kanal: "Transfer Tunai H+0 Hub",
+                nominal: "+Rp 8.160.000",
+                isPositive: true,
+                status: "Selesai"
+            },
+            {
+                tanggal: "18 Nov 2026",
+                kategori: "Pupuk & Saprotan",
+                keterangan: "Pupuk Organik & Fungisida Hayati (Persiapan Musim Hujan Blok A & B)",
+                kanal: "Koperasi Tani Makmur (0% Bunga)",
+                nominal: "-Rp 420.000",
+                isPositive: false,
+                status: "Lunas"
+            },
+            {
+                tanggal: "10 Nov 2026",
+                kategori: "Pupuk & Saprotan",
+                keterangan: "Bibit Cabai Hibrida Unggul (4 Sachet) & Mulsa Plastik Blok A",
+                kanal: "Koperasi Tani Makmur (0% Bunga)",
+                nominal: "-Rp 650.000",
+                isPositive: false,
+                status: "Lunas"
+            },
+            {
+                tanggal: "02 Nov 2026",
+                kategori: "Dana Darurat",
+                keterangan: "Pencairan Dana Talangan Pendidikan Anak (Tanpa Bunga & Tanpa Ikatan Harga)",
+                kanal: "Kas Simpan-Pinjam Kelompok Tani",
+                nominal: "-Rp 1.000.000",
+                isPositive: false,
+                status: "Cair"
+            }
+        ];
+
+        const ordersData = [
+            {
+                poId: "PO-B2B-0891",
+                pembeli: "Hotel Pangeran Pekanbaru",
+                segmen: "Perhotelan & Restoran (Horeka)",
+                skema: "KONTRAK MINGGUAN",
+                skemaFilter: "Kontrak Rutin",
+                skemaBadge: "bg-emerald-50 text-emerald-700 border-emerald-200",
+                komoditas: "Tomat Apel Segar (Grade A)",
+                volume: "420 kg",
+                harga: "Rp14.500 / kg (Terkunci Kontrak)",
+                jadwal: "Panen: 8 Des 2026 • Kirim: 07.00 WIB",
+                step: 1 // 1: Dijadwalkan Panen, 2: Sortasi & Grading Hub, 3: Dalam Pengiriman, 4: Selesai & Dana Cair
+            },
+            {
+                poId: "PO-B2B-0894",
+                pembeli: "RM Padang Sederhana",
+                segmen: "Jaringan Rumah Makan B2B",
+                skema: "KONTRAK MINGGUAN",
+                skemaFilter: "Kontrak Rutin",
+                skemaBadge: "bg-emerald-50 text-emerald-700 border-emerald-200",
+                komoditas: "Cabai Merah Keriting (Grade A)",
+                volume: "350 kg",
+                harga: "Rp40.000 / kg (Terkunci Kontrak)",
+                jadwal: "Panen: 15 Des 2026 • Kirim: 06.30 WIB",
+                step: 1
+            },
+            {
+                poId: "PO-B2B-0887",
+                pembeli: "Pabrik Sambal Nusantara",
+                segmen: "Industri Pengolahan Pangan",
+                skema: "NON-KONTRAK • DYNAMIC PRICING",
+                skemaFilter: "Non-Kontrak",
+                skemaBadge: "bg-sky-50 text-sky-700 border-sky-200",
+                komoditas: "Cabai Merah Keriting (Grade B - Shelf-Life 80%)",
+                volume: "200 kg",
+                harga: "Rp32.000 / kg (Algoritma Dinamis > HPP)",
+                jadwal: "Sortasi Hub Selesai • Armada Menuju Pabrik",
+                step: 3
+            },
+            {
+                poId: "PO-B2B-0882",
+                pembeli: "Ritel Modern Segar",
+                segmen: "Supermarket & Ritel Modern",
+                skema: "NON-KONTRAK • DYNAMIC PRICING",
+                skemaFilter: "Non-Kontrak",
+                skemaBadge: "bg-sky-50 text-sky-700 border-sky-200",
+                komoditas: "Cabai Merah Keriting (Grade A - Spot Permintaan +8%)",
+                volume: "550 kg",
+                harga: "Rp40.000 / kg (Terserap Penuh)",
+                jadwal: "Diterima Ritel • Dana Tunai Rp18,7 Jt Cair",
+                step: 4
+            }
+        ];
+
+        // ==========================================
+        // FORMATTERS & HELPERS
+        // ==========================================
+        function formatRupiah(num) {
+            return "Rp" + num.toLocaleString("id-ID");
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById("toastBox");
+            const text = document.getElementById("toastMessage");
+            text.textContent = msg;
+            box.classList.remove("hidden");
+            box.classList.add("flex");
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                box.classList.add("hidden");
+                box.classList.remove("flex");
+            }, 3200);
+        }
+
+        // ==========================================
+        // TAB NAVIGATION LOGIC
+        // ==========================================
+        const tabMeta = {
+            dashboard: {
+                title: "Dashboard | Direct-Farm Hub Mitra Petani",
+                subtitle: "Kelompok Tani Makmur Jaya • Pemantauan Panen, Cuaca & Harga B2B Real-Time"
+            },
+            penghasilan: {
+                title: "Penghasilan & Buku Kas Terbuka | Direct-Farm Hub",
+                subtitle: "Open-Book Accounting • Transparansi Harga B2B, Biaya Logistik 10% & Celengan Darurat 5%"
+            },
+            riwayat: {
+                title: "Riwayat Transaksi & Saprotan | Direct-Farm Hub",
+                subtitle: "Catatan Kronologis Setoran Panen, Tebus Pupuk Koperasi & Mutasi Dana Darurat"
+            },
+            pemesanan: {
+                title: "Tracking Pemesanan B2B | Direct-Farm Hub",
+                subtitle: "Pemantauan Kontrak Rutin Horeka & Penyerapan Non-Kontrak Dynamic Pricing"
+            }
+        };
+
+        function switchTab(tabName) {
+            // Hide all panels
+            document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.add("hidden"));
+            // Show active panel
+            const target = document.getElementById(`tab-${tabName}`);
+            if (target) target.classList.remove("hidden");
+
+            // Update sidebar button styling
+            document.querySelectorAll(".nav-btn").forEach(btn => {
+                const isActive = btn.dataset.tab === tabName;
+                if (isActive) {
+                    btn.className = "nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-emerald-700 text-white shadow-sm shadow-emerald-700/20";
+                } else {
+                    btn.className = "nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all";
+                }
+            });
+
+            // Update header titles
+            if (tabMeta[tabName]) {
+                document.getElementById("pageTitle").textContent = tabMeta[tabName].title;
+                document.getElementById("pageSubtitle").textContent = tabMeta[tabName].subtitle;
+            }
+
+            // Close mobile sidebar if open
+            closeMobileSidebar();
+        }
+
+        document.querySelectorAll(".nav-btn").forEach(btn => {
+            btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        });
+
+        // Mobile sidebar drawer controls
+        const sidebar = document.getElementById("sidebar");
+        const backdrop = document.getElementById("sidebarBackdrop");
+        function openMobileSidebar() {
+            sidebar.classList.remove("-translate-x-full");
+            backdrop.classList.remove("hidden");
+        }
+        function closeMobileSidebar() {
+            sidebar.classList.add("-translate-x-full");
+            backdrop.classList.add("hidden");
+        }
+        document.getElementById("mobileMenuBtn").addEventListener("click", openMobileSidebar);
+        document.getElementById("closeSidebarBtn").addEventListener("click", closeMobileSidebar);
+        backdrop.addEventListener("click", closeMobileSidebar);
+
+        // ==========================================
+        // INTERACTIVE CALENDAR (DESEMBER 2026)
+        // ==========================================
+        const calendarEvents = {
+            2: { type: "pupuk", label: "2 Des 2026: Pemupukan Susulan NPK Cabai Blok A", color: "bg-sky-100 text-sky-800 border-sky-300 font-bold" },
+            3: { type: "today", label: "3 Des 2026 (Hari Ini): Siaga Hujan Lebat & Cek Drainase Guludan", color: "ring-2 ring-emerald-700 bg-emerald-50 text-emerald-900 font-extrabold" },
+            8: { type: "panen", label: "8 Des 2026 (H-5): Prediksi Panen Tomat Apel Blok B (Est. 420 kg)", color: "bg-rose-100 text-rose-800 border-rose-300 font-extrabold" },
+            11: { type: "pupuk", label: "11 Des 2026: Penyemprotan Fungisida Hayati Bawang Merah Blok C", color: "bg-sky-100 text-sky-800 border-sky-300 font-bold" },
+            15: { type: "panen", label: "15 Des 2026 (H-12): Prediksi Panen Cabai Merah Keriting Blok A (Est. 550 kg)", color: "bg-rose-100 text-rose-800 border-rose-300 font-extrabold" },
+            20: { type: "tanam", label: "20 Des 2026: Jadwal Semai Bibit Tomat Periode Berikutnya", color: "bg-emerald-100 text-emerald-800 border-emerald-300 font-bold" },
+            27: { type: "panen", label: "27 Des 2026 (H-24): Prediksi Panen Bawang Merah Bima Blok C (Est. 300 kg)", color: "bg-rose-100 text-rose-800 border-rose-300 font-extrabold" }
+        };
+
+        function renderCalendar() {
+            const grid = document.getElementById("calendarGrid");
+            grid.innerHTML = "";
+            // December 2026 starts on Tuesday (1 empty slot for Monday)
+            const emptyStart = 1;
+            for (let i = 0; i < emptyStart; i++) {
+                grid.innerHTML += `<div class="h-9"></div>`;
+            }
+            for (let day = 1; day <= 31; day++) {
+                const ev = calendarEvents[day];
+                const baseClass = "h-9 rounded-lg border flex flex-col items-center justify-center transition-all cursor-pointer relative";
+                const styleClass = ev
+                    ? `${ev.color}`
+                    : "bg-white border-slate-200/70 text-slate-700 hover:border-emerald-400";
+                
+                const dotHtml = ev
+                    ? `<span class="w-1.5 h-1.5 rounded-full ${ev.type === 'panen' ? 'bg-rose-600' : ev.type === 'pupuk' ? 'bg-sky-600' : 'bg-emerald-600'} mt-0.5"></span>`
+                    : "";
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `${baseClass} ${styleClass}`;
+                btn.innerHTML = `<span class="leading-none">${day}</span>${dotHtml}`;
+                btn.addEventListener("click", () => {
+                    const detailEl = document.getElementById("calendarSelectedDetail");
+                    if (ev) {
+                        detailEl.innerHTML = `<span><strong class="text-slate-900">${ev.label}</strong></span><span class="text-[11px] font-bold text-emerald-700">Terjadwal di Hub</span>`;
+                    } else {
+                        detailEl.innerHTML = `<span><strong class="text-slate-900">${day} Des 2026:</strong> Pemeliharaan rutin lahan &amp; pemantauan kelembapan tanah</span><span class="text-[11px] text-slate-400">Tidak ada jadwal panen</span>`;
+                    }
+                });
+                grid.appendChild(btn);
+            }
+        }
+
+        // ==========================================
+        // RENDER LEDGER TABLE & OPEN-BOOK RECEIPT MODAL
+        // ==========================================
+        let currentReceiptText = "";
+
+        function renderLedger() {
+            const tbody = document.getElementById("ledgerTableBody");
+            tbody.innerHTML = ledgerData.map((row, idx) => `
+                <tr class="hover:bg-slate-50/90 transition-colors">
+                    <td class="py-3.5 px-4 font-medium text-slate-700 whitespace-nowrap">${row.tanggal}</td>
+                    <td class="py-3.5 px-4">
+                        <div class="font-bold text-slate-900">${row.komoditas}</div>
+                        <span class="inline-block mt-1 px-2 py-0.5 rounded-md border text-[10px] font-bold ${row.gradeBadge}">${row.grade}</span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right font-semibold text-slate-800">${row.volume} kg</td>
+                    <td class="py-3.5 px-4 text-right font-semibold text-slate-800">${formatRupiah(row.hargaB2B)}/kg</td>
+                    <td class="py-3.5 px-4 text-right font-medium text-rose-600">-${formatRupiah(row.logistik)}</td>
+                    <td class="py-3.5 px-4 text-right font-semibold text-sky-700">+${formatRupiah(row.celengan)}</td>
+                    <td class="py-3.5 px-4 text-right font-extrabold text-emerald-700">${formatRupiah(row.tunaiBersih)}</td>
+                    <td class="py-3.5 px-4 text-center">
+                        <button onclick="openReceiptModal(${idx})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-700 text-emerald-800 hover:text-white border border-emerald-200 hover:border-emerald-700 text-xs font-bold transition-all">
+                            <i data-lucide="receipt" class="w-3.5 h-3.5"></i>
+                            <span>Struk Terbuka</span>
+                        </button>
+                    </td>
+                </tr>
+            `).join("");
+        }
+
+        function openReceiptModal(index) {
+            const item = ledgerData[index];
+            document.getElementById("modalReceiptId").textContent = `ID Transaksi: #${item.id} • ${item.tanggal}`;
+            document.getElementById("modalLine1").textContent = `Setoran: ${item.volume} kg ${item.komoditas} | Harga Jual B2B: ${formatRupiah(item.hargaB2B)}/kg`;
+            document.getElementById("modalGrossTotal").textContent = `Pembeli B2B: ${item.pembeli} (Bruto: ${formatRupiah(item.bruto)})`;
+            document.getElementById("modalLine2").textContent = `-${formatRupiah(item.logistik)}`;
+            document.getElementById("modalLine3").textContent = `+${formatRupiah(item.celengan)}`;
+            document.getElementById("modalLine4").textContent = formatRupiah(item.tunaiBersih);
+
+            currentReceiptText = `STRUK TERBUKA DIRECT-FARM HUB (#${item.id})\nSetoran: ${item.volume} kg ${item.komoditas} | Harga Jual B2B: ${formatRupiah(item.hargaB2B)}/kg\nBiaya Angkut & Kelola Hub (10%): -${formatRupiah(item.logistik)}\nMasuk Celengan Darurat Bapak (5%): +${formatRupiah(item.celengan)} (Total Saldo: Rp3.300.000)\nUANG TUNAI DITERIMA HARI INI: ${formatRupiah(item.tunaiBersih)}`;
+
+            const modal = document.getElementById("receiptModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            lucide.createIcons();
+        }
+
+        function closeReceiptModal() {
+            const modal = document.getElementById("receiptModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        document.getElementById("closeModalBtn").addEventListener("click", closeReceiptModal);
+        document.getElementById("doneModalBtn").addEventListener("click", closeReceiptModal);
+        document.getElementById("receiptModal").addEventListener("click", (e) => {
+            if (e.target.id === "receiptModal") closeReceiptModal();
+        });
+
+        // Copy receipt using execCommand for iframe compatibility
+        document.getElementById("copyReceiptBtn").addEventListener("click", () => {
+            const textarea = document.createElement("textarea");
+            textarea.value = currentReceiptText;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                showToast("Format Struk Terbuka WhatsApp berhasil disalin!");
+            } catch (err) {
+                showToast("Gagal menyalin teks struk.");
+            }
+            document.body.removeChild(textarea);
+        });
+
+        // ==========================================
+        // RENDER HISTORY TABLE & FILTER
+        // ==========================================
+        function renderHistory(filterCategory = "Semua") {
+            const tbody = document.getElementById("historyTableBody");
+            const filtered = filterCategory === "Semua"
+                ? historyData
+                : historyData.filter(item => item.kategori === filterCategory);
+
+            tbody.innerHTML = filtered.map(item => {
+                let badgeClass = "bg-emerald-50 text-emerald-700 border-emerald-200";
+                if (item.kategori === "Pupuk & Saprotan") badgeClass = "bg-amber-50 text-amber-800 border-amber-200";
+                if (item.kategori === "Dana Darurat") badgeClass = "bg-sky-50 text-sky-700 border-sky-200";
+
+                return `
+                    <tr class="hover:bg-slate-50/90 transition-colors">
+                        <td class="py-3.5 px-4 font-medium text-slate-600 whitespace-nowrap">${item.tanggal}</td>
+                        <td class="py-3.5 px-4 whitespace-nowrap">
+                            <span class="px-2.5 py-1 rounded-lg border text-[11px] font-bold ${badgeClass}">${item.kategori}</span>
+                        </td>
+                        <td class="py-3.5 px-4 font-semibold text-slate-900">${item.keterangan}</td>
+                        <td class="py-3.5 px-4 text-slate-500">${item.kanal}</td>
+                        <td class="py-3.5 px-4 text-right font-extrabold whitespace-nowrap ${item.isPositive ? 'text-emerald-700' : 'text-slate-800'}">${item.nominal}</td>
+                        <td class="py-3.5 px-4 text-center">
+                            <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold">${item.status}</span>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        document.querySelectorAll(".hist-filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".hist-filter-btn").forEach(b => {
+                    b.className = "hist-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all";
+                });
+                btn.className = "hist-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white shadow-xs transition-all";
+                renderHistory(btn.dataset.filter);
+            });
+        });
+
+        // ==========================================
+        // RENDER ORDERS & 4-STEP TRACKER
+        // ==========================================
+        const stepLabels = [
+            "Dijadwalkan Panen",
+            "Sortasi & Grading Hub",
+            "Dalam Pengiriman",
+            "Selesai & Dana Cair"
+        ];
+
+        function renderOrders(filterType = "Semua Pesanan") {
+            const container = document.getElementById("ordersContainer");
+            const filtered = filterType === "Semua Pesanan"
+                ? ordersData
+                : ordersData.filter(o => o.skemaFilter === filterType);
+
+            container.innerHTML = filtered.map(order => {
+                const stepsHtml = stepLabels.map((label, i) => {
+                    const stepNum = i + 1;
+                    const isCompleted = stepNum <= order.step;
+                    const isCurrent = stepNum === order.step;
+                    return `
+                        <div class="flex-1 flex flex-col items-center text-center relative">
+                            <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold z-10 ${
+                                isCompleted
+                                    ? 'bg-emerald-700 text-white shadow-xs'
+                                    : 'bg-slate-100 text-slate-400 border border-slate-200'
+                            } ${isCurrent ? 'ring-4 ring-emerald-100' : ''}">
+                                ${isCompleted ? '✓' : stepNum}
+                            </div>
+                            <span class="mt-1.5 text-[10px] leading-tight font-semibold ${isCompleted ? 'text-slate-900' : 'text-slate-400'}">
+                                ${label}
+                            </span>
+                        </div>
+                    `;
+                }).join("");
+
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-mono font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">${order.poId}</span>
+                                <span class="px-2.5 py-1 rounded-lg border text-[10px] font-extrabold tracking-wide ${order.skemaBadge}">
+                                    ${order.skema}
+                                </span>
+                            </div>
+
+                            <div class="mb-3">
+                                <h4 class="text-base font-extrabold text-slate-900">${order.pembeli}</h4>
+                                <p class="text-xs text-slate-500">${order.segmen}</p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+                                <div>
+                                    <span class="text-[11px] text-slate-500 block">Komoditas &amp; Volume</span>
+                                    <span class="font-bold text-slate-900">${order.komoditas}</span>
+                                    <span class="block font-extrabold text-emerald-700 mt-0.5">${order.volume}</span>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] text-slate-500 block">Skema Harga B2B</span>
+                                    <span class="font-bold text-slate-900">${order.harga}</span>
+                                    <span class="block text-[11px] text-slate-500 mt-0.5">${order.jadwal}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4-Step Visual Process Tracker -->
+                        <div class="pt-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-3">Status Proses Transaksi</span>
+                            <div class="flex items-start justify-between gap-1 relative">
+                                ${stepsHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        document.querySelectorAll(".order-filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".order-filter-btn").forEach(b => {
+                    b.className = "order-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all";
+                });
+                btn.className = "order-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-700 text-white shadow-xs transition-all";
+                renderOrders(btn.dataset.orderFilter);
+            });
+        });
+
+        // Header interactive buttons
+        document.getElementById("notifBellBtn").addEventListener("click", () => {
+            showToast("3 Notifikasi Aktif: Panen Tomat H-5, Cuaca Hujan Lebat, & Permintaan Horeka +8%.");
+        });
+
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            showToast("Mode Pratinjau Mockup: Sesi Mitra Petani Pak Hendra Saputra tetap aktif.");
+        });
+
+        // ==========================================
+        // INITIALIZE ON LOAD
+        // ==========================================
+        window.addEventListener("DOMContentLoaded", () => {
+            renderCalendar();
+            renderLedger();
+            renderHistory("Semua");
+            renderOrders("Semua Pesanan");
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
